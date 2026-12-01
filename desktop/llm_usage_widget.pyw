@@ -897,6 +897,13 @@ class Widget:
     def build(self):
         r = self.root
         r.overrideredirect(True)
+        if IS_WIN:
+            # 작업 표시줄·Alt+Tab에서 빼기. Tk는 투명도를 바꿀 때 창 스타일을 자기 설정값으로 덮어써서
+            # 도구 창 표시가 지워지므로(마우스를 올릴 때마다 아이콘이 생김) Tk 설정값에도 넣어 둬요.
+            try:
+                r.attributes("-toolwindow", True)
+            except tk.TclError:
+                pass
         r.attributes("-topmost", self.cfg.get("topmost", True))
         self.apply_opacity(self.opacity())
 
